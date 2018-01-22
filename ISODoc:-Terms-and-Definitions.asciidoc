@@ -1,4 +1,4 @@
-image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Terms%20Of%20Reference_3.png[]
+image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/terms.png[]
 
 [source]
 ----
