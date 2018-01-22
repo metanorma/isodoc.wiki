@@ -73,3 +73,4 @@ Items for discussion (threaded: identify by number)
 
 .     copyright_owner: change yearTo to optional (fixed in https://github.com/riboseinc/isodoc/issues/1)
 . copyright_owner: change to just copyright; copyright_owner/owner is redundant
+. isoTitleText is a subclass of TitleText
