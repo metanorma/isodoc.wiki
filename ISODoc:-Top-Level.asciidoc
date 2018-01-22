@@ -71,4 +71,4 @@ owner =
 
 Items for discussion (threaded: identify by number)
 
-.     # change yearTo to optional
+.     copyright_owner: change yearTo to optional
