@@ -22,7 +22,7 @@ content =
   }
 
 content_subsection =
-  element content_subsection {
+  element subsection {
     attribute identifier? { text },
     section_title?,
     ( 
@@ -42,7 +42,7 @@ clause =
   }
 
 clause_subsection =
-  element clause_subsection {
+  element subsection {
     attribute identifier { text },
     section_title?,
     ( 
