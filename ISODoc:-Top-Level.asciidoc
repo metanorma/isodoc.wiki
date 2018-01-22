@@ -60,8 +60,8 @@ copyright_owner =
     # change yearTo to optional
 }
 
-yearFrom = element yearFrom { text }
-yearTo = element yearTo { text }
+yearFrom = element from { text }
+yearTo = element to { text }
 
 owner =
   element owner {
