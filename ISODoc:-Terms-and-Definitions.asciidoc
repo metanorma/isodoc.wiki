@@ -46,3 +46,5 @@ Items for discussion (threaded: identify by number)
 . term_definition/term: why is term both here and in termcollection?
 . term_definition/clause: clause is meant to be mutually exclusive with the others, right?  if so, this is better modelled as a recursive termcollection
 . termexample: I'd argue termexample is in fact a basic block; the ISO standard constraint of it to be a plain string is not universal
+
+NOTE: These comments are made against an outdated diagram, and should be all resolved in the one in https://github.com/riboseinc/isodoc-models.
