@@ -135,5 +135,6 @@ Items for discussion (threaded: identify by number)
 . bibItem/type:  type has been mentioned twice, and not identified as of enum type BibItemType
 . bibItem/code: what is code for?
 . bibItem/comments: consider making this paragraph[1..*]
-
+. affiliation/uri: should be optional
+. affiliation/address: should be optional
 
