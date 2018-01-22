@@ -1,0 +1,84 @@
+image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Blocks_4.png[]
+
+[source]
+----
+quote =
+  element quote { paragraph_with_footnote+ }
+
+sourcecode =
+  element sourcecode {
+    tname?, ( text | callout )+, calloutlist?
+  }
+
+table =
+  element table {
+    attribute identifier? { text },
+    # changed from anchor, need to be consistent
+    name?, thead?, tfoot?, tbody, note*, dl?
+    # note should not be paragraph with footnote, given that tables can be footnoted already
+    # tbody obligation is 1..* not 0..*
+  }
+
+thead = element thead { tr }
+tfoot = element tfoot { tr }
+tbody = element tbody { tr+ }
+
+tr =
+  element tr { ( td | th )+ }
+
+td =
+  element td {
+    attribute colspan? { text },
+    attribute rowspan? { text },
+    attribute align? { "left" | "right" | "center" },
+    paragraph_with_footnote*
+    # I'd be more comfortable with TextElement
+}
+
+th =
+  element th {
+    attribute colspan? { text },
+    attribute rowspan? { text },
+    attribute align? { "left" | "right" | "center" },
+    paragraph_with_footnote*
+    # I'd be more comfortable with TextElement
+}
+
+th =
+  element th {
+    attribute colspan? { text },
+    attribute rowspan? { text },
+    attribute align? { "left" | "right" | "center" },
+    paragraph_with_footnote*
+    # I'd be more comfortable with TextElement
+}
+
+example =
+  element example {
+    ( formula | ul | ol | dl | quote | sourcecode | reviewer_comment | paragraph_with_footnote )+
+    # callout lists do not belong in example, list needs to be redefined
+}
+
+admonition =
+  element admonition {
+    attribute type ( { "warning" | "safety" | "danger" } ),
+    paragraph_with_footnote*
+  }
+
+figure =
+  element figure {
+    attribute identifier? { text },
+    # changed from anchor, need to be consistent
+     source?, tname?, (figure | textelement*, note*, dl? )
+  }
+
+----
+
+Items for discussion (threaded: identify by number)
+
+. table/identifier, figure/identifier: changed from anchor, need to be consistent (in fact, I'd rather the clause/identifier change to anchor)
+. table/note: note should not be paragraph with footnote, given that tables can be footnoted already
+. table/tbody: tbody obligation is 1..* not 0..*
+. td: I'd be more comfortable with the contents of td being TextElement than paragraph_with_footnote
+. example/list: list in the UML includes callout lists, but callout lists do not belong in example: list needs to be redefined
+
