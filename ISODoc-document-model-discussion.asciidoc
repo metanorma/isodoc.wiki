@@ -1,8 +1,8 @@
 Discussion of ISODoc model proposal. 
 
-For UML see https://github.com/riboseinc/asciidoctor-iso
+For UML see https://github.com/riboseinc/isodoc-models
 
-Discussion based on my UML rendering of the UML. Discussion broken up by diagram. 
+Discussion based on my RNC rendering of the UML. Discussion broken up by diagram. 
 
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Top-Level[Top Level]
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Bibliographic-Models[Bibliographic Models]
