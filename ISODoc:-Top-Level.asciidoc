@@ -1,4 +1,4 @@
-image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Standard%20Document_2.png[]
+image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/standard-document.png[]
 
 [source]
 ----
