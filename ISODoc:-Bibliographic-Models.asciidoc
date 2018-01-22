@@ -1,4 +1,4 @@
-image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Bibliographic%20Items_1.png[]
+image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/bibliography.png[]
 
 [source]
 ----
@@ -137,4 +137,3 @@ Items for discussion (threaded: identify by number)
 . bibItem/comments: consider making this paragraph[1..*]
 . affiliation/uri: should be optional
 . affiliation/address: should be optional
-
