@@ -8,3 +8,4 @@ Discussion based on my UML rendering of the UML. Discussion broken up by diagram
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Bibliographic-Models[Bibliographic Models]
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Terms-and-Definitions[Terms & Definitions]
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Text-Sections[Text Sections]
+* link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Text-Blocks[Text Blocks]
