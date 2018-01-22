@@ -52,20 +52,6 @@ clause_subsection =
   }
 
 
-terms =
-  element terms {
-    attribute identifier { text },
-    section_title?,
-    ( term+ | terms_subsection+ )
-}
-
-terms_subsection =
-  element terms_subsection {
-    attribute identifier { text },
-    section_title?,
-    ( term+ | terms_subsection+ )
-}
-
 annex =
   element annex {
     attribute identifier? { text },
