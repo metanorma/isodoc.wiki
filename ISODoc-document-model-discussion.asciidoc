@@ -5,3 +5,4 @@ For UML see https://github.com/riboseinc/asciidoctor-iso
 Discussion based on my UML rendering of the UML. Discussion broken up by diagram. 
 
 * link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Top-Level[Top Level]
+* link:https://github.com/riboseinc/isodoc/wiki/ISODoc:-Bibliographic-Models[Bibliographic Models]
