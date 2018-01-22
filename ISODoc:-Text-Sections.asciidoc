@@ -1,0 +1,50 @@
+image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Section_5.png[]
+
+[source]
+----
+
+foreword =
+  element foreword {
+    ( figure | admonition | example | table | sourcecode | quote |
+      paragraph_with_footnote )*
+  }
+
+introduction =
+  element introduction {
+    ( figure | admonition | example | table | sourcecode | quote |
+      paragraph_with_footnote )*
+  }
+
+definitions =
+    attribute identifier? { text },
+    ( figure | admonition | example | table | sourcecode | quote |
+      paragraph_with_footnote )*
+  }
+
+clause =
+  element clause {
+    attribute identifier? { text },
+    ( figure | admonition | example | table | sourcecode | quote |
+      paragraph_with_footnote )* | clause+ )
+    # Added clause+ for subclases
+  }
+
+
+annex =
+  element annex {
+    attribute identifier? { text },
+    # added identifier
+    attribute type? ( "normative" | "informative" )
+    ( figure | admonition | example | table | sourcecode | quote |
+      paragraph_with_footnote )* | clause+ )
+    # Added clause+ for subclases
+}
+
+references =
+  element references { citation* }
+----
+
+Items for discussion (threaded: identify by number)
+
+. clause/clause, annex/clause: Added clause+ for subclases
+. annex/identifier: added identifier (or anchor)
