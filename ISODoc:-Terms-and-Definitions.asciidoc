@@ -3,48 +3,67 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/te
 [source]
 ----
 terms =
-  element terms { term* }
+  element terms {
+    attribute identifier { text },
+    section_title?,
+    ( term* | terms_subsection+ )
+}
+
+terms_subsection =
+  element terms_subsection {
+    attribute identifier { text },
+    section_title?,
+    ( term* | terms_subsection+ )
+}
+
 
 term =
   element term {
-    attribute identifier? { text },
-    # renamed from "anchor", need to be consistent
-    tname, symbol?, term_definition+
-    # disagree that more than one definition makes sense
-    # symbol should move down to term_definition, it is an alternative to admitted
+    attribute anchor? { text },
+    preferred+, definition, note*, admitted*,
+    termexample*, termdomain?, termdeprecates, termsource
   }
 
-term =
-  element term { text }
+preferred =
+  element preferred { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
 
-tname = element name { text }
+admitted =
+  element admitted { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
 
-term_definition =
-  element term_definition {
-    term, note*, status, admitted*, termdomain?, termexample*, clause*, definition, origin*
-    # why is term both here and in termcollection?
-    # clause is meant to be mutually exclusive with the others, right?  if so,
-    # this is better modelled as a recursive termcollection
-}
+termdeprecates =
+  element deprecates { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
 
 note = element note { paragraph+ }
 
-status = element status { text }
-admitted = element admitted { text }
-termdomain = element termdomain { text }
-termexample = element termexample { paragraph+ }
+termdomain = element domain { text }
+
+termexample = element example { paragraph+ }
 # I'd argue example is in fact basic block; the ISO standard constraint to plain text is not universal
-definition = element definition { paragraph_with_foonote+ }
-origin = element origin { bibliographic_item }
+
+definition = element definition { paragraph+ }
+
+termsource = 
+  element source {
+    origin, origin_status, noteIfModified?
+}
+
+origin =
+  element origin { bibliographic_item }
+# need to type in UML
+
+origin_status =
+  element status { ( "identical" | "modified" ) }
+
+noteIfModified =
+  element note { paragraph }
+
+
 ----
 
 Items for discussion (threaded: identify by number)
 
 . terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 . term@identifier: renamed from "anchor", need to be consistent. Use either identifier or anchor for internal identifiers of block
-. term/term_definition: disagree that more than one definition makes sense
-. term/symbol: symbol should move down to term_definition, it is an alternative to admitted
-. term_definition/term: why is term both here and in termcollection?
-. term_definition/clause: clause is meant to be mutually exclusive with the others, right?  if so, this is better modelled as a recursive termcollection
 . termexample: I'd argue termexample is in fact a basic block; the ISO standard constraint of it to be a plain string is not universal
+. termsource/origin: needs to have type in UML as bibliographic_item
 
