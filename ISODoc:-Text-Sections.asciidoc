@@ -3,45 +3,86 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/se
 [source]
 ----
 
-foreword =
-  element foreword {
-    ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote )*
-  }
+sections =
+  element sections {
+    ( content | clause | terms | annex | references )+
+}
 
-introduction =
-  element introduction {
-    ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote )*
-  }
+section_title =
+  element title { text }
 
-definitions =
+content =
+  element content {
     attribute identifier? { text },
-    ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote )*
+    section_title?,
+    ( 
+      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      content_subsection+
+    )
+  }
+
+content_subsection =
+  element content_subsection {
+    attribute identifier? { text },
+    section_title?,
+    ( 
+      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      content_subsection+
+    )
   }
 
 clause =
   element clause {
-    attribute identifier? { text },
-    ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote )* | clause+ )
-    # Added clause+ for subclases
+    attribute identifier { text },
+    section_title?,
+    ( 
+      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      clause_subsection+
+    )
   }
 
+clause_subsection =
+  element clause_subsection {
+    attribute identifier { text },
+    section_title?,
+    ( 
+      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      clause_subsection+
+    )
+  }
+
+
+terms =
+  element terms {
+    attribute identifier { text },
+    section_title?,
+    ( term+ | terms_subsection+ )
+}
+
+terms_subsection =
+  element terms_subsection {
+    attribute identifier { text },
+    section_title?,
+    ( term+ | terms_subsection+ )
+}
 
 annex =
   element annex {
     attribute identifier? { text },
-    # added identifier
-    attribute type? ( "normative" | "informative" )
+    section_title?,
+    attribute type ( "normative" | "informative" ),
     ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote )* | clause+ )
-    # Added clause+ for subclases
+      paragraph_with_footnote | clause_subsection+ )
 }
 
 references =
-  element references { citation* }
+  element references {
+    attribute identifier? { text },
+    section_title?,
+    citation*
+  }
+
+
 ----
 
 Items for discussion (threaded: identify by number)
@@ -50,5 +91,6 @@ Items for discussion (threaded: identify by number)
 . annex/identifier: added identifier (or anchor)
 . terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 . annex/subsection: annexes have subclauses
+. annex: annex can permit hanging clauses, that can always be tightened in instantiations
 
 NOTE: These comments are made against an obsolete version of the diagram, see here for the latest ones: https://github.com/riboseinc/isodoc-models
