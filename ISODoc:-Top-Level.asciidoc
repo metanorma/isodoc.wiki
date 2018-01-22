@@ -1,0 +1,74 @@
+image:https://raw.githubusercontent.com/riboseinc/asciidoctor-iso/master/diagrams/Document__Standard%20Document_2.png[]
+
+[source]
+----
+# instantiations of this grammar may replace leaf strings
+# with more elaborated types; e.g. title (text) replaced with
+# title_main, title_intro, title_part; type replaced with
+# enum.
+#
+# some renaming at leaf nodes is permissible
+#
+# obligations can change both from optional to mandatory,
+# and from mandatory to optional; optional elements may
+# be omitted; freely positioned alternatives may be replaced
+# with strict ordering
+
+grammar {
+
+start = standard-document
+
+element standard-document {
+  title+, status, creator*, language, script, type?,
+  identifier*, version?, copyrightowner,
+  ( references | annex | clause | definitions | introduction | foreword | terms )+
+}
+
+title =
+  element title {
+    attribute language { text },
+    text
+}
+
+status =
+  element status { text }
+
+language =
+  element language { text }
+# ISO-639
+
+script =
+  element script { text }
+# ISO-15924: Latn
+
+type = element type { text }
+
+identifier = element identifier { string }
+
+version =
+  element version {
+    edition?, revision_date?, version*
+}
+
+edition = element edition { text }
+revision_date = element revision_date { text }
+version = element version { text }
+
+copyright_owner =
+  element copyright_owner {
+    yearFrom, yearTo?, owner
+    # change yearTo to optional
+}
+
+yearFrom = element yearFrom { text }
+yearTo = element yearTo { text }
+
+owner =
+  element owner {
+    fullname?, affiliation?, role, personidentifier*
+}
+----
+
+Items for discussion (threaded: identify by number)
+
+.     # change yearTo to optional
