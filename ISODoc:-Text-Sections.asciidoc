@@ -48,3 +48,5 @@ Items for discussion (threaded: identify by number)
 
 . clause/clause, annex/clause: Added clause+ for subclases
 . annex/identifier: added identifier (or anchor)
+
+NOTE: These comments are made against an obsolete version of the diagram, see here for the latest ones: https://github.com/riboseinc/isodoc-models
