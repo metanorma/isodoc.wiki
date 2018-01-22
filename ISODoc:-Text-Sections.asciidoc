@@ -75,7 +75,6 @@ Items for discussion (threaded: identify by number)
 
 . clause/clause, annex/clause: Added clause+ for subclases
 . annex/identifier: added identifier (or anchor)
-. terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 . annex/subsection: annexes have subclauses
 . annex: annex can permit hanging clauses, that can always be tightened in instantiations
 
