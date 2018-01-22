@@ -40,6 +40,7 @@ origin = element origin { bibliographic_item }
 
 Items for discussion (threaded: identify by number)
 
+. terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 . term@identifier: renamed from "anchor", need to be consistent. Use either identifier or anchor for internal identifiers of block
 . term/term_definition: disagree that more than one definition makes sense
 . term/symbol: symbol should move down to term_definition, it is an alternative to admitted
@@ -47,4 +48,3 @@ Items for discussion (threaded: identify by number)
 . term_definition/clause: clause is meant to be mutually exclusive with the others, right?  if so, this is better modelled as a recursive termcollection
 . termexample: I'd argue termexample is in fact a basic block; the ISO standard constraint of it to be a plain string is not universal
 
-NOTE: These comments are made against an outdated diagram, and should be all resolved in the one in https://github.com/riboseinc/isodoc-models.
