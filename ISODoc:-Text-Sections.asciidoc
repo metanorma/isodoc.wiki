@@ -93,4 +93,3 @@ Items for discussion (threaded: identify by number)
 . annex/subsection: annexes have subclauses
 . annex: annex can permit hanging clauses, that can always be tightened in instantiations
 
-NOTE: These comments are made against an obsolete version of the diagram, see here for the latest ones: https://github.com/riboseinc/isodoc-models
