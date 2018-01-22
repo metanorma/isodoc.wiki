@@ -21,7 +21,7 @@ start = standard-document
 element standard-document {
   title+, status, creator*, language, script, type?,
   identifier*, version?, copyrightowner,
-  ( references | annex | clause | definitions | introduction | foreword | terms )+
+  sections+
 }
 
 title =
