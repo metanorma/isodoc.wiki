@@ -154,21 +154,54 @@ dd =
 Items for discussion (threaded: identify by number)
 
 . paragraph/reviewer_comment, paragraph_with_footnote/reviewer_comment: the UML the definition lists reviewer_comment separately, but it is already a subclass of TextElement, so it is redundant
+.. Moved "notes" to BasicBlock so you can actually comment on a Block.
+
 . fn@type:  no, this does not belong here, it belongs to ExternalReferenceElement
+.. (TODO)
+
 . fn/paragraph: obligation is 1..* not 0..*
+.. Fixed.
+
 . fn/associated_element: I don't understand why associatedElement is needed at all; the associated element is the element it succeeds. This is not a conceptual model, but a logical model.
+.. Removed.
+
 . reviewer_comment/content: arguably it is paragraph+
+.. Fixed
+
 . eref@normative: surely unnecessary if we have separate normative and informative reference sections; at minimum, this attribute should be optional
+.. Fixed
+
 . eref@target: why are both citation and target needed? is target just a url? If so, ExternalRef and Hyperlink should be encoded as separate elements. Bibliographic xrefs can have urls some times (in RFC XML), but that's an abuse: the url belongs inside the bibliographic reference, not the citation
+.. `target` was meant to be the TextElement that is linked to the Citation. No change here.
+
 . eref: Asciidoc conflates ExternalRef and CrossRef, but keeps Hyperlink separate. You are conflating, I think, ExternalRef and Hyperlink, which is misleading.
+.. Resolved.
+
 . eref@citation: We have not included the bibLocality in the converter yet, but that can be done, presumably in markup within the <<>> tag. (It would likely have to be modelled as a separate element within eref though.)
+
 . eref, xref: eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets. Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
+
 . eref/content: As far as I can tell, AnchoredElement.body replaces TextElement.content; that's consistent with the rule for instantiation I came up with
+
 . iso_ref/isocode: isocode + isopublisher replace eref/citation; the UML is misleading
+
 . image@source: surprised you're not making the type of this a URI; relative file paths are still arguably URIs
+.. Fixed
+
 . image@imageType: why supply this?
+.. In case MIME type detection fails?
+
 . image/content: images do not have textual content or bodies -- unless you want to model alt text that way. UML is misleading.
+.. Fixed
+
 . formula@anchor: anchor redundantly specified on Formula, it is already inherited from parent
+.. Fixed
+
 . formula: There's a confusion here: formula is the block, stem is the inline element. So Formula needs to move to the block model, and stem needs to replace it in the text model
+.. Fixed
+
 . annotation: callouts the Asciidoc way are single paragraphs, and have no footnotes; we could allow this more liberal definition, but asciidoc will not deal with it
+.. Fixed
+
 . dt: Do not use the type Term for dt, which is the quite elaborate Terms & Definitions structure; this is TextElement
+.. Fixed
