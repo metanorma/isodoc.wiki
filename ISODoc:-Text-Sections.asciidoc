@@ -74,7 +74,13 @@ references =
 Items for discussion (threaded: identify by number)
 
 . annex/subsection: annexes have subclauses
+.. Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
 . annex: annex can permit hanging clauses, that can always be tightened in instantiations
+.. You mean "hanging text" right? Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
+
 . The contents of references are not citation, but bibliographicItem
+.. Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
+
 . terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
+.. Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
 
