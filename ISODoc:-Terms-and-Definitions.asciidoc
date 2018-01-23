@@ -62,7 +62,6 @@ noteIfModified =
 
 Items for discussion (threaded: identify by number)
 
-. terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 . term@identifier: renamed from "anchor", need to be consistent. Use either identifier or anchor for internal identifiers of block
 . termexample: I'd argue termexample is in fact a basic block; the ISO standard constraint of it to be a plain string is not universal
 . termsource/origin: needs to have type in UML as bibliographic_item
