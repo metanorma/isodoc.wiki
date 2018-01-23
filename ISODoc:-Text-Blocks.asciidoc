@@ -77,8 +77,14 @@ figure =
 Items for discussion (threaded: identify by number)
 
 . table/identifier, figure/identifier: changed from anchor, need to be consistent (in fact, I'd rather the clause/identifier change to anchor)
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . table/note: note should not be paragraph with footnote, given that tables can be footnoted already
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . table/tbody: tbody obligation is 1..* not 0..*
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . td: I'd be more comfortable with the contents of td being TextElement than paragraph_with_footnote
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . example/list: list in the UML includes callout lists, but callout lists do not belong in example: list needs to be redefined
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . BasicBlock/clause: why is this here? blocks in the logical model receive their clause id from their context, so this does not need to be specified
+.. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
