@@ -63,6 +63,11 @@ noteIfModified =
 Items for discussion (threaded: identify by number)
 
 . term@identifier: renamed from "anchor", need to be consistent. Use either identifier or anchor for internal identifiers of block
+.. Resolved in https://github.com/riboseinc/isodoc-models/issues/1
+
 . termexample: I'd argue termexample is in fact a basic block; the ISO standard constraint of it to be a plain string is not universal
+.. Resolved in https://github.com/riboseinc/isodoc-models/issues/1
+
 . termsource/origin: needs to have type in UML as bibliographic_item
+.. Resolved in https://github.com/riboseinc/isodoc-models/issues/1
 
