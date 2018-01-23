@@ -73,7 +73,6 @@ references =
 
 Items for discussion (threaded: identify by number)
 
-. clause/clause, annex/clause: Added clause+ for subclases
 . annex/identifier: added identifier (or anchor)
 . annex/subsection: annexes have subclauses
 . annex: annex can permit hanging clauses, that can always be tightened in instantiations
