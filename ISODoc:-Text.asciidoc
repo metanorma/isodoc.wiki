@@ -180,10 +180,13 @@ Items for discussion (threaded: identify by number)
 . eref@citation: We have not included the bibLocality in the converter yet, but that can be done, presumably in markup within the <<>> tag. (It would likely have to be modelled as a separate element within eref though.)
 
 . eref, xref: eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets. Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
+.. Fixed, I think?
 
 . eref/content: As far as I can tell, AnchoredElement.body replaces TextElement.content; that's consistent with the rule for instantiation I came up with
+.. Fixed
 
 . iso_ref/isocode: isocode + isopublisher replace eref/citation; the UML is misleading
+.. Fixed
 
 . image@source: surprised you're not making the type of this a URI; relative file paths are still arguably URIs
 .. Fixed
