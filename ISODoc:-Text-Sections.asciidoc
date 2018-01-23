@@ -1,4 +1,4 @@
-image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/section.png[]
+image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/sections.png[]
 
 [source]
 ----
@@ -82,5 +82,6 @@ Items for discussion (threaded: identify by number)
 .. Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
 
 . terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
-.. Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
+.. (initially) Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
+.. Actually, I don't think a TermSection should contain another TermSection? A ClauseSection can contain a ClauseSection that contains a TermSection, but not a TermSection within a TermSection since we don't want a group of terms colliding with term definitions. A TermSection should be a terminal section?
 
