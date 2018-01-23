@@ -129,11 +129,28 @@ partOf = element partOf {
 Items for discussion (threaded: identify by number)
 
 . citation/source: source is the text element that the citation belongs to; this is in context the text element the citation occurs in (or next to), so it does not need to be included in a schema
+.. Don't we need to refer to the textElement?
+
 . destination/bibItem: well, no, that's conceptual model thinking. destination contains a pointer to a bibItem, not the bibItem itself. The bibItem appers in the document model only in the references, never in the citation.
+.. We don't have `destination`?
+
 . bibLocality/*: all of these need to be optional (in reality, choice of one or more, with page and whole mutually exclusive to the remainder)
+.. Yes you're right. And these are multiple because one can reference "sections X to Y" or "pages 3, 4, and 5".
+
 . bibLocality/clause, bibLocality/paragraph: would be nice to use unique name, both clause and paragraph already used elsewhere. (clauseref, pararef?) That applies for most ambiguous element names,  though am ok for "name" to be reused, it always means the same thing
+.. Fixed.
+
 . bibItem/type:  type has been mentioned twice, and not identified as of enum type BibItemType
+.. Fixed. Problem when extracting it...
+
 . bibItem/code: what is code for?
+.. Document Code, such as ISO numbers.
+
 . bibItem/comments: consider making this paragraph[1..*]
+.. Done
+
 . affiliation/uri: should be optional
+.. Done
+
 . affiliation/address: should be optional
+.. Done
