@@ -12,7 +12,7 @@ paragraph =
 
 ParagraphType =
     attribute alignment? ( { "left" | "right" | "center" } ),
-   (text | TextElement | reviewer_comment )*
+   ( TextElement | reviewer_comment )*
    # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
 
 
@@ -20,7 +20,7 @@ ParagraphType =
 paragraph_with_footnote =
   element p {
     attribute alignment? ( { "left" | "right" | "center" } ),
-   (text | TextElement | fn | reviewer_comment )*
+   ( TextElement | fn | reviewer_comment )*
    # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
 }
 
