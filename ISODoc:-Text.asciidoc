@@ -5,12 +5,12 @@ image::https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/t
 ----
 
 TextElement = 
-  text | em | eref | strong | stem | sub | sup | tt | xref | br
+  em | eref | strong | stem | sub | sup | tt | xref | br
 
 paragraph =
   element p {
     attribute alignment? ( { "left" | "right" | "center" } ),
-   (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )*
+   (text | TextElement | reviewer_comment )*
    # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
 }
 
@@ -18,7 +18,7 @@ paragraph =
 paragraph_with_footnote =
   element p {
     attribute alignment? ( { "left" | "right" | "center" } ),
-   (text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment )*
+   (text | TextElement | fn | reviewer_comment )*
    # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
 }
 
