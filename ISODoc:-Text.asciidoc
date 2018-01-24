@@ -4,6 +4,9 @@ image::https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/t
 [source]
 ----
 
+TextElement = 
+  text | em | eref | strong | stem | sub | sup | tt | xref | br
+
 paragraph =
   element p {
     attribute alignment? ( { "left" | "right" | "center" } ),
