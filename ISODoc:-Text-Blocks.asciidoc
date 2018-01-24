@@ -33,7 +33,7 @@ sourcecode =
 table =
   element table {
     attribute id? { text },
-    name?, thead?, tfoot?, tbody, note*, dl?
+    name?, thead?, tfoot?, tbody, table_note*, dl?
     # note should not be paragraph with footnote, given that tables can be footnoted already
     # tbody obligation is 1..* not 0..*
   }
@@ -41,6 +41,8 @@ table =
 thead = element thead { tr }
 tfoot = element tfoot { tr }
 tbody = element tbody { tr+ }
+
+table_note = element note { ParagraphType }
 
 tr =
   element tr { ( td | th )+ }
