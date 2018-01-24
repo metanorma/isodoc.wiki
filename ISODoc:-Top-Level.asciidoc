@@ -20,7 +20,7 @@ start = standard-document
 
 element standard-document {
   title+, status, creator*, language, script, type?,
-  identifier*, version?, copyrightowner,
+  id*, version?, copyright,
   sections+
 }
 
@@ -54,14 +54,13 @@ edition = element edition { text }
 revision_date = element revision_date { text }
 version = element version { text }
 
-copyright_owner =
-  element copyright_owner {
-    yearFrom, yearTo?, owner
-    # change yearTo to optional
+copyright =
+  element copyright {
+    from, to?, owner
 }
 
-yearFrom = element from { text }
-yearTo = element to { text }
+from = element from { text }
+to = element to { text }
 
 owner =
   element owner {
@@ -69,7 +68,7 @@ owner =
 }
 ----
 
-Items for discussion (threaded: identify by number)
+Items for discussion (threaded: identify by number) `DONE`
 
 . copyright_owner: change yearTo to optional
 .. Fixed in https://github.com/riboseinc/isodoc/issues/1
