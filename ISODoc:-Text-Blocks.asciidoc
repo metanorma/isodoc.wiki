@@ -17,16 +17,10 @@ quote =
 }
 
 quote_source =
-  element source {
-    destination, source, date
-    # = citation
-}
+  element source { CitationInfo }
 
 quote_author =
-  element author {
-    fullname?, affiliation?, role, person_identifier*
-    # = creatorInfo
-}
+  element author { CreatorInfo }
 
 sourcecode =
   element sourcecode {
@@ -119,3 +113,4 @@ Items for discussion (threaded: identify by number)
 .. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 
 . formula/stemValue, formula/stemType: These can be replaced with formula/InlineFormula (which I will call `stem` in the grammar`)
+. sourcecode, formula, table, example, figure: these do not inherit paragraphs; you should instead add paragraphs to Admonition and Example, and make Paragraph a subclass of BasicBlock.
