@@ -4,14 +4,13 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/bi
 ----
 
 creator =
-  element creator {
+  element creator { CreatorInfo }
+
+CreatorInfo {
     fullname?, affiliation?, role, person_identifier*
 }
 
-publisher =
-  element publisher {
-    fullname?, affiliation?, role, person_identifier*
-}
+publisher = { CreatorInfo }
 # a publisher has a subset of the roles of a creator
 
 fullname =
@@ -26,7 +25,9 @@ surname = element surname { text }
 forename = element forename { text }
 
 affiliation =
-  element affiliation {
+  element affiliation { Organization }
+
+Organization= {
     orgname, uri, address, org_identifier*
 }
 
@@ -61,7 +62,9 @@ org_identifier =
   }
 
 citation =
-  element citation {
+  element citation { CitationType }
+
+CitationType = {
     destination, source, date
 }
 # source is the text element that the citation belongs to; this is in context the text element
