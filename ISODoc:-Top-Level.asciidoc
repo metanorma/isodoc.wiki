@@ -43,7 +43,7 @@ script =
 
 type = element type { text }
 
-identifier = element identifier { string }
+id = element id { string }
 
 version =
   element version {
