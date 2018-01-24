@@ -104,7 +104,7 @@ bibItem =
      attribute type? { "article" | "book" | "booklet" | "conference" | "manual" |
                       "proceedings" | "presentation" | "thesis" | "techreport" |
                       "standard" | "unpublished" },
-    bname, source, type, publishDate, code, accessedDate, creator*, publisher, edition,
+    bname, source, publishDate, code, accessedDate, creator*, publisher, edition,
     comments, partOf*, creationDate?, language?, script?
     # type has been mentioned twice, and not identified as of enum type BibItemType
     # what is code for?
