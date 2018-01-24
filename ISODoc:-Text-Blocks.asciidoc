@@ -40,7 +40,10 @@ th =
     attribute colspan? { text },
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
-    paragraph_with_footnote*
+    ( 
+      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      paragraph_with_footnote+
+    )
     # I'd be more comfortable with TextElement
 }
 
@@ -49,7 +52,10 @@ th =
     attribute colspan? { text },
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
-    paragraph_with_footnote*
+    ( 
+      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      paragraph_with_footnote+
+    )
     # I'd be more comfortable with TextElement
 }
 
