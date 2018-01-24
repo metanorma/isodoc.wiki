@@ -16,7 +16,7 @@ content =
     attribute identifier? { text },
     section_title?,
     ( 
-      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      BasicBlock* |
       content_subsection+
     )
   }
@@ -26,7 +26,7 @@ content_subsection =
     attribute identifier? { text },
     section_title?,
     ( 
-      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      BasicBlock* |
       content_subsection+
     )
   }
@@ -36,7 +36,7 @@ clause =
     attribute identifier { text },
     section_title?,
     ( 
-      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      BasicBlock* |
       clause_subsection+
     )
   }
@@ -46,7 +46,7 @@ clause_subsection =
     attribute identifier { text },
     section_title?,
     ( 
-      ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )* |
+      BasicBlock* |
       clause_subsection+
     )
   }
@@ -57,8 +57,7 @@ annex =
     attribute identifier? { text },
     section_title?,
     attribute type ( "normative" | "informative" ),
-    ( figure | admonition | example | table | sourcecode | quote |
-      paragraph_with_footnote | clause_subsection+ )
+    ( BasicBlock | clause_subsection+ )
 }
 
 references =
