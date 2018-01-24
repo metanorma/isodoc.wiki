@@ -2,11 +2,28 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/bl
 
 [source]
 ----
+formula =
+  element formula {
+    stem, dl?
+}
+
 quote =
   element quote { 
-    source?,
-    author?,
+    quote_source?,
+    quote_author?,
     paragraph_with_footnote+ 
+}
+
+quote_source =
+  element source {
+    destination, source, date
+    # = citation
+}
+
+quote_author =
+  element author {
+    fullname?, affiliation?, role, person_identifier*
+    # = creatorInfo
 }
 
 sourcecode =
@@ -98,3 +115,5 @@ Items for discussion (threaded: identify by number)
 .. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 . BasicBlock/clause: why is this here? blocks in the logical model receive their clause id from their context, so this does not need to be specified
 .. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
+
+. formula/stemValue, formula/stemType: These can be replaced with formula/InlineFormula (which I will call `stem` in the grammar`)
