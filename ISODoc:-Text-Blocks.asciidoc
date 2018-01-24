@@ -3,7 +3,11 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/bl
 [source]
 ----
 quote =
-  element quote { paragraph_with_footnote+ }
+  element quote { 
+    source?,
+    author?,
+    paragraph_with_footnote+ 
+}
 
 sourcecode =
   element sourcecode {
