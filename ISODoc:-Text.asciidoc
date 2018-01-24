@@ -8,11 +8,13 @@ TextElement =
   em | eref | strong | stem | sub | sup | tt | xref | br
 
 paragraph =
-  element p {
+  element p { ParagraphType }
+
+ParagraphType =
     attribute alignment? ( { "left" | "right" | "center" } ),
    (text | TextElement | reviewer_comment )*
    # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
-}
+
 
 
 paragraph_with_footnote =
