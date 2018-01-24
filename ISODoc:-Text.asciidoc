@@ -43,8 +43,7 @@ reviewer_comment =
   element reviewer_comment {
   attribute byPerson? { text },
   attribute date { text },
-  text
-  # arguably it is paragraph+
+  paragraph+
 }
 
 eref =
