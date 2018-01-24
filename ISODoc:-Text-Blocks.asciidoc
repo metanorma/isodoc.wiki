@@ -51,7 +51,7 @@ td =
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
     ( 
-      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      (text | TextElement | reviewer_comment )* |
       paragraph_with_footnote+
     )
 }
@@ -62,7 +62,7 @@ th =
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
     ( 
-      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      (text | TextElement | reviewer_comment )* |
       paragraph_with_footnote+
     )
 }
