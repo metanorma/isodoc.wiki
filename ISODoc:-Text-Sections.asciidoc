@@ -84,4 +84,5 @@ Items for discussion (threaded: identify by number)
 . terms/subsection: the subsections of a Terms section are themselves Terms sections, not clauses
 .. (initially) Agree, fixed in https://github.com/riboseinc/isodoc-models/issues/2
 .. Actually, I don't think a TermSection should contain another TermSection? A ClauseSection can contain a ClauseSection that contains a TermSection, but not a TermSection within a TermSection since we don't want a group of terms colliding with term definitions. A TermSection should be a terminal section?
+.. TermSections do contain subsections per ISO/IEC DIR 2: 16.4. "Subdivision of the terms and definitions clause is permitted." Example 2 gives: "3. Terms and definitions" follows by "3.2 Surface properties"; "Surface properties" is itself a terms and definitions section.
 
