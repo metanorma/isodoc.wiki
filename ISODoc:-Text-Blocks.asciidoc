@@ -6,11 +6,13 @@ BasicBlock = ( figure | admonition | example | table | sourcecode | quote | para
 
 formula =
   element formula {
+    attribute id? { text },
     stem, dl?
 }
 
 quote =
   element quote { 
+    attribute id? { text },
     quote_source?,
     quote_author?,
     paragraph_with_footnote+ 
@@ -24,13 +26,13 @@ quote_author =
 
 sourcecode =
   element sourcecode {
+    attribute id? { text },
     tname?, ( text | callout )+, calloutlist?
   }
 
 table =
   element table {
-    attribute identifier? { text },
-    # changed from anchor, need to be consistent
+    attribute id? { text },
     name?, thead?, tfoot?, tbody, note*, dl?
     # note should not be paragraph with footnote, given that tables can be footnoted already
     # tbody obligation is 1..* not 0..*
@@ -48,8 +50,10 @@ td =
     attribute colspan? { text },
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
-    paragraph_with_footnote*
-    # I'd be more comfortable with TextElement
+    ( 
+      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      paragraph_with_footnote+
+    )
 }
 
 th =
@@ -61,7 +65,6 @@ th =
       (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
       paragraph_with_footnote+
     )
-    # I'd be more comfortable with TextElement
 }
 
 th =
@@ -73,7 +76,6 @@ th =
       (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
       paragraph_with_footnote+
     )
-    # I'd be more comfortable with TextElement
 }
 
 example =
@@ -113,4 +115,7 @@ Items for discussion (threaded: identify by number)
 .. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 
 . formula/stemValue, formula/stemType: These can be replaced with formula/InlineFormula (which I will call `stem` in the grammar`)
-. sourcecode, formula, table, example, figure: these do not inherit paragraphs; you should instead add paragraphs to Admonition and Example, and make Paragraph a subclass of BasicBlock.
+. sourcecode, formula, table, example, figure: these do not inherit paragraphs; you should instead add paragraphs to Admonition and Example, and make Paragraph a subclass of BasicBlock. 
+. sourcecode has a Value attribute of text, for the listing itself
+. I would make id an attribute of the superclass BasicBlock; id is an attribute of several of these.
+. Actually, both th and td can be either TextTableCell or ParagraphTableCell. 
