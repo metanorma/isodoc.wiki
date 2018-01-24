@@ -63,9 +63,7 @@ from = element from { text }
 to = element to { text }
 
 owner =
-  element owner {
-    fullname?, affiliation?, role, personidentifier*
-}
+  element owner { CreatorInfo }
 ----
 
 Items for discussion (threaded: identify by number) `DONE`
