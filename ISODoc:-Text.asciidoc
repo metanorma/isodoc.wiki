@@ -5,7 +5,7 @@ image::https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/t
 ----
 
 TextElement = 
-  em | eref | strong | stem | sub | sup | tt | xref | br
+  text | em | eref | strong | stem | sub | sup | tt | xref | br
 
 paragraph =
   element p { ParagraphType }
