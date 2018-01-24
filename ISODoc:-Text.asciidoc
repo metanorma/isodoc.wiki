@@ -219,3 +219,4 @@ Items for discussion (threaded: identify by number)
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
 . You're missing br
 . TextAlignment: add "justified"
+. paragraph/note: make it `review_note`, normal notes may still make it to paragraphs in implementations, and don't want to conflate reviewer notes and normal notes anyway.
