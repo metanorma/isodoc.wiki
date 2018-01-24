@@ -219,4 +219,3 @@ Items for discussion (threaded: identify by number)
 
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
 . You're missing br
-. Make review_note an attribute of BasicBlock instead of paragraph
