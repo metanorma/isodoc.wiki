@@ -41,7 +41,7 @@ sup = element sup { text }
 
 reviewer_comment =
   element reviewer_comment {
-  attribute byPerson? { text },
+  attribute reviewer? { text },
   attribute date { text },
   paragraph+
 }
