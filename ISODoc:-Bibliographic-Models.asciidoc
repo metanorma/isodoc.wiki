@@ -7,12 +7,18 @@ creator =
   element creator { CreatorInfo }
 
 CreatorInfo {
-    attribute role { text },
-    fullname?, affiliation?, person_identifier*
+    fullname?, affiliation?, role*, person_identifier*
 }
 
 publisher = { CreatorInfo }
 # a publisher has a subset of the roles of a creator
+
+role =
+  element role {
+    attribute type? { ( "author" | "edition" | "publisher" | "custom" ) },
+    attribute name {text},
+    text
+}
 
 fullname =
   element fullname {
@@ -29,7 +35,7 @@ affiliation =
   element affiliation { Organization }
 
 Organization= {
-    orgname, uri, address, org_identifier*
+    orgname, uri?, address?, org_identifier*
 }
 
 orgname =
@@ -75,7 +81,7 @@ date = element date { string }
 
 destination =
   element destination {
-    bibLocality, bibItem
+    bibLocality*, bibItem
 }
 # well, no, that's conceptual model thinking. destination contains a pointer to a bibItem,
 # not the bibItem itself. The bibItem appers in the document model only in the references,
@@ -83,36 +89,23 @@ destination =
 
 bibLocality =
   element bibLocality {
-    section, pclause, part, pparagraph, chapter, page, whole
-    # all of these need to be optional (in reality, choice of one or more, 
-    # with page and whole mutually exclusive to the remainder)
+    attribute type { ( "section" | "clause" | "part" | "paragraph" | "chapter" | "page" | "whole" ) },
+    text
 }
-
-section = element section { text }
-pclause = element clause { text }
-pparagraph = element paragraph { text }
-# would be nice to use unique name, both clause and paragraph already used elsewhere. (clauseref, pararef?)
-# That applies for most ambiguous element names, 
-# though am ok for "name" to be reused, it always means the same thing
-part = element part { text }
-chapter = element chapter { text }
-page = element page { text }
-whole = element whole { text }
 
 bibItem =
   element bibItem {
      attribute type? { "article" | "book" | "booklet" | "conference" | "manual" |
                       "proceedings" | "presentation" | "thesis" | "techreport" |
                       "standard" | "unpublished" },
-    bname, source, publishDate, code, accessedDate, creator*, publisher, edition,
+    bname, source, publishDate, code*, accessedDate, creator*, publisher, edition?,
     comments, partOf*, creationDate?, language?, script?
     # type has been mentioned twice, and not identified as of enum type BibItemType
     # what is code for?
 }
 
 bname = element name { text }
-source = element source { text }
-# is a uri throughout
+source = element source { xs:anyUri }
 publishDate = element publishDate { text }
 code = element code { text }
 accessedDate = element accessedDate { text }
@@ -158,3 +151,5 @@ Items for discussion (threaded: identify by number)
 
 . affiliation/address: should be optional
 .. Done
+
+. CreatorRole/Name, CreatorRole/Value: Please give an illustration
