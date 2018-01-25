@@ -4,6 +4,39 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/bl
 ----
 BasicBlock = ( figure | admonition | example | table | sourcecode | quote | paragraph_with_footnote )
 
+paragraph =
+  element p { ParagraphType }
+
+ParagraphType =
+    attribute alignment? ( { "left" | "right" | "center" } ),
+   ( TextElement )*, reviewer_comment*
+   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
+
+
+
+paragraph_with_footnote =
+  element p {
+    attribute alignment? ( { "left" | "right" | "center" } ),
+   ( TextElement | fn  )*, reviewer_comment*
+   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
+}
+
+fn =
+  element fn {
+    attribute type? ( "footnote" | "inline" ),
+    # no, this does not belong here, it belongs to ExternalReferenceElement
+    paragraph+
+}
+
+reviewer_comment =
+  element reviewer_comment {
+  attribute reviewer? { text },
+  attribute date { text },
+  paragraph+
+}
+
+
+
 formula =
   element formula {
     attribute id? { text },
