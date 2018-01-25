@@ -127,9 +127,11 @@ Items for discussion (threaded: identify by number)
 
 . citation/source: source is the text element that the citation belongs to; this is in context the text element the citation occurs in (or next to), so it does not need to be included in a schema
 .. Don't we need to refer to the textElement?
+.. I'm really having trouble understanding your reasoning here. Could you give some illustrations throughout?
 
 . destination/bibItem: well, no, that's conceptual model thinking. destination contains a pointer to a bibItem, not the bibItem itself. The bibItem appers in the document model only in the references, never in the citation.
 .. We don't have `destination`?
+.. Again, destination is a pointer to a bibItem, not the bibItem. Need examples here.
 
 . bibLocality/*: all of these need to be optional (in reality, choice of one or more, with page and whole mutually exclusive to the remainder)
 .. Yes you're right. And these are multiple because one can reference "sections X to Y" or "pages 3, 4, and 5".
@@ -142,6 +144,7 @@ Items for discussion (threaded: identify by number)
 
 . bibItem/code: what is code for?
 .. Document Code, such as ISO numbers.
+.. DocumentIdentifier would be clearer
 
 . bibItem/comments: consider making this paragraph[1..*]
 .. Done
