@@ -4,7 +4,7 @@ image::https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/t
 ----
 
 TextElement = 
-  text | em | eref | strong | stem | sub | sup | tt | xref | br
+  text | em | eref | strong | stem | sub | sup | tt | xref | br | hyperlink
 
 
 em = element em { text }
@@ -14,7 +14,7 @@ sup = element sup { text }
 
 eref =
   element eref {
-    attribute normative { text },
+    attribute normative { xs:boolean },
     # surely unnecessary if we have separate normative and informative reference sections;
     # at minimum, this attribute should be optional  
     attribute citation { text },
@@ -25,9 +25,13 @@ eref =
     # the url belongs inside the bibliographic reference, not the citation
     text
 }
-# Asciidoc conflates ExternalRef and CrossRef, but keeps Hyperlink separate.
-# You are conflating, I think, ExternalRef and Hyperlink, which is misleading.
-#
+
+hyperlink =
+  element link {
+    attribute targetUri {xs:anyUri},
+    text
+}
+
 # We have not included the bibLocality in the converter yet, but that can be done, presumably in markup
 # within the <<>> tag.
 #
@@ -65,25 +69,17 @@ xref =
 image =
   element image {
     attribute anchor { text },
-    attribute source? { text },
+    attribute source? { xs:anyUri },
     # surprised you're not making the type of this a URI; relative file paths are still arguably URIs
     attribute imageType { ("SVG" | "JPEG" | "GIF" | "PNG" | "PDF" ) }
-    # why supply this?
 }
-# images do not have textual content or bodies -- unless you want to model alt text that way
-
-formula =
-  element formula {
-    attribute anchor { text },
-    # anchor redundantly specified on Formula
-    attribute type { "MathML" },
-    stem, dl?
-}
-# There's a confusion here: formula is the block, stem is the inline element. So Formula
-# needs to move to the block model, and stem needs to replace it in the text model
 
 stem =
-  element stem { text }
+  element stem {
+    attribute anchor { text },
+    attribute type { "MathML" },
+    text
+}
 
 calloutlist =
   element calloutlist {
@@ -91,9 +87,7 @@ calloutlist =
 }
 
 annotation =
-  element annotation { paragraph_with_footnote+ }
-# callouts the Asciidoc way are single paragraphs, and have no footnotes; we could allow
-# this more liberal definition, but asciidoc will not deal with it
+  element annotation { paragraph }
 
 ul =
   element ul { li+ }
@@ -144,6 +138,7 @@ Items for discussion (threaded: identify by number)
 
 . eref@target: why are both citation and target needed? is target just a url? If so, ExternalRef and Hyperlink should be encoded as separate elements. Bibliographic xrefs can have urls some times (in RFC XML), but that's an abuse: the url belongs inside the bibliographic reference, not the citation
 .. `target` was meant to be the TextElement that is linked to the Citation. No change here.
+.. I still do not understand why we are giving the linked TextElement. So in "This is a codeframe (ISO 613 section 31) `<eref citation="ISO 613, section 31" normative=true>Text</eref>`, what is the linkedElement? The paragraph containing the `eref`? The text "This is a codeframe"? Give me an example of this. If this is the text element that the citation occurs next to, it is not needed at all in text markup, just like it wasn't for footnotes.
 
 . eref: Asciidoc conflates ExternalRef and CrossRef, but keeps Hyperlink separate. You are conflating, I think, ExternalRef and Hyperlink, which is misleading.
 .. Resolved.
@@ -179,10 +174,13 @@ Items for discussion (threaded: identify by number)
 
 . dt: Do not use the type Term for dt, which is the quite elaborate Terms & Definitions structure; this is TextElement
 .. Fixed
-
+.. No, it's still there.
 
 
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
 . You're missing br
 . TextAlignment: add "justified"
 . paragraph/note: make it `review_note`, normal notes may still make it to paragraphs in implementations, and don't want to conflate reviewer notes and normal notes anyway.
+. CalloutList is now missing.
+. anchor needs to be replaced with id throughout
+. List does not need `+listitem`, it is now in UnorderedList.
