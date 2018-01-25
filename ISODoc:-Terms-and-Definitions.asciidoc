@@ -25,13 +25,13 @@ term =
   }
 
 preferred =
-  element preferred { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
+  element preferred { TextElement }
 
 admitted =
-  element admitted { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
+  element admitted { TextElement }
 
 termdeprecates =
-  element deprecates { text | em | eref | strong | stem | sub | sup | tt | xref | fn | br | reviewer_comment }
+  element deprecates { TextElement }
 
 note = element note { paragraph+ }
 
