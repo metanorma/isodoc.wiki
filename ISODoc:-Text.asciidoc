@@ -174,7 +174,7 @@ Items for discussion (threaded: identify by number)
 
 . dt: Do not use the type Term for dt, which is the quite elaborate Terms & Definitions structure; this is TextElement
 .. Fixed
-.. No, it's still there.
+.. No, it's still there. In fact, given DefinitionElement, the terms should not be there at all.
 
 
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
