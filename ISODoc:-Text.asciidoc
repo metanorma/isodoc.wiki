@@ -6,41 +6,11 @@ image::https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/t
 TextElement = 
   text | em | eref | strong | stem | sub | sup | tt | xref | br
 
-paragraph =
-  element p { ParagraphType }
-
-ParagraphType =
-    attribute alignment? ( { "left" | "right" | "center" } ),
-   ( TextElement )*, reviewer_comment*
-   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
-
-
-
-paragraph_with_footnote =
-  element p {
-    attribute alignment? ( { "left" | "right" | "center" } ),
-   ( TextElement | fn  )*, reviewer_comment*
-   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
-}
-
-fn =
-  element fn {
-    attribute type? ( "footnote" | "inline" ),
-    # no, this does not belong here, it belongs to ExternalReferenceElement
-    paragraph+
-}
 
 em = element em { text }
 strong = element strong { text }
 sub = element sub { text }
 sup = element sup { text }
-
-reviewer_comment =
-  element reviewer_comment {
-  attribute reviewer? { text },
-  attribute date { text },
-  paragraph+
-}
 
 eref =
   element eref {
