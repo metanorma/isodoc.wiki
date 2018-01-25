@@ -117,6 +117,7 @@ Items for discussion (threaded: identify by number)
 .. Addressed in https://github.com/riboseinc/isodoc-models/issues/3
 
 . formula/stemValue, formula/stemType: These can be replaced with formula/InlineFormula (which I will call `stem` in the grammar`)
+ * I'm still calling FormulaBlock `formula`, it's InlineForumla that should be renamed `stem`.
 . sourcecode, formula, table, example, figure: these do not inherit paragraphs; you should instead add paragraphs to Admonition and Example, and make Paragraph a subclass of BasicBlock. 
 . sourcecode has a Value attribute of text, for the listing itself
 . I would make id an attribute of the superclass BasicBlock; id is an attribute of several of these.
