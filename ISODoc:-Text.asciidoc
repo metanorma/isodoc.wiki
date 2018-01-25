@@ -184,3 +184,4 @@ Items for discussion (threaded: identify by number)
 . CalloutList is now missing.
 . anchor needs to be replaced with id throughout
 . List does not need `+listitem`, it is now in UnorderedList.
+. Figure/Source: should be replaced with Figure/Image
