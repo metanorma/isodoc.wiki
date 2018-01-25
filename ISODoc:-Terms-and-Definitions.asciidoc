@@ -4,11 +4,11 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/te
 ----
 terms =
   element terms {
-    attribute identifier { text },
-    section_title?,
-    ( term* | terms_subsection+ )
+    attribute id { text },
+    term*
 }
 
+# Ignore
 terms_subsection =
   element terms_subsection {
     attribute identifier { text },
@@ -19,7 +19,7 @@ terms_subsection =
 
 term =
   element term {
-    attribute anchor? { text },
+    attribute id? { text },
     preferred+, definition, note*, admitted*,
     termexample*, termdomain?, termdeprecates, termsource
   }
