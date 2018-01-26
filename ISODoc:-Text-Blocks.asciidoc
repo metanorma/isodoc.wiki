@@ -8,17 +8,13 @@ paragraph =
   element p { ParagraphType }
 
 ParagraphType =
-    attribute alignment? ( { "left" | "right" | "center" } ),
-   ( TextElement )*, reviewer_comment*
-   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
-
-
+    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
+   ( TextElement )*, review*
 
 paragraph_with_footnote =
   element p {
-    attribute alignment? ( { "left" | "right" | "center" } ),
-   ( TextElement | fn  )*, reviewer_comment*
-   # the definition lists reviewer_comment separately, but it is already a subclass of TextElement
+    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
+   ( TextElement | fn  )*, review*
 }
 
 fn =
@@ -28,13 +24,12 @@ fn =
     paragraph+
 }
 
-reviewer_comment =
-  element reviewer_comment {
+review =
+  element review {
   attribute reviewer? { text },
   attribute date { text },
   paragraph+
 }
-
 
 
 formula =
@@ -46,6 +41,7 @@ formula =
 quote =
   element quote { 
     attribute id? { text },
+    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
     quote_source?,
     quote_author?,
     paragraph_with_footnote+ 
@@ -86,7 +82,7 @@ td =
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
     ( 
-      (text | TextElement | reviewer_comment )* |
+      (TextElement | review )* |
       paragraph_with_footnote+
     )
 }
@@ -97,26 +93,14 @@ th =
     attribute rowspan? { text },
     attribute align? { "left" | "right" | "center" },
     ( 
-      (text | TextElement | reviewer_comment )* |
-      paragraph_with_footnote+
-    )
-}
-
-th =
-  element th {
-    attribute colspan? { text },
-    attribute rowspan? { text },
-    attribute align? { "left" | "right" | "center" },
-    ( 
-      (text | em | eref | strong | stem | sub | sup | tt | xref | br | reviewer_comment )* |
+      (TextElement | review )* |
       paragraph_with_footnote+
     )
 }
 
 example =
   element example {
-    ( formula | ul | ol | dl | quote | sourcecode | reviewer_comment | paragraph_with_footnote )+
-    # callout lists do not belong in example, list needs to be redefined
+    ( BasicBlock | review )+
 }
 
 admonition =
