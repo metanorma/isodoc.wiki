@@ -18,21 +18,17 @@ pagebreak = element pagebreak
 
 eref =
   element eref {
-    attribute normative { xs:boolean },
-    # surely unnecessary if we have separate normative and informative reference sections;
-    # at minimum, this attribute should be optional  
+    attribute normative { xs:boolean }?,
     attribute citation { text },
-    attribute target { text },
-    # why are both needed? is target just a url? 
-    # if so, ExternalRef and Hyperlink should be encoded as separate elements
-    # bibliographic xrefs can have urls some times (in RFC XML), but that's an abuse: 
-    # the url belongs inside the bibliographic reference, not the citation
+    attribute citeas { text },
+    attribute format { "external" | "inline" }?,
     text
 }
 
 hyperlink =
   element link {
-    attribute targetUri {xs:anyUri},
+    attribute target {xs:anyUri},
+    attribute format { "external" | "inline" }?,
     text
 }
 
@@ -67,7 +63,7 @@ iso_ref =
 xref =
   element xref {
      attribute target { text },
-     attribute linkText = TextElement+
+     attribute format { "external" | "inline" }?,
      text
 }
 
@@ -228,7 +224,7 @@ Items for discussion (threaded: identify by number)
 
 . The link text of eref, xref, link is in fact the inherited content of the TextElement superclass, so I do not need to add a linkText attribute: that's just ```<link>link text</link>, <xref>link text</xref>```
 
-. ReferenceElement/type is external/inline. ISO had inline vs footnote; why is this different?
+. ReferenceElement/type is external/inline. ISO had inline vs footnote; why is this different? You don;'t supply it in your example; is it optional?
 
 . Change the ref types to reflect your example:
 
@@ -238,4 +234,6 @@ Items for discussion (threaded: identify by number)
 > ... `eref.citation = <Citation id="citation_123" bibitem="bibitem_1234" biblocality=<BibLocality type="section" ref="31">`
 > ... `eref.citation.bibItem = <BibItem id="bibitem_1234" code=613 name="ISO 613">`
 
-eref contains: citation (string) which *points* to citation (the UML hints that it *contains* a citation); and cite-as attribute, which you have not named.
+eref contains: citation (string) which *points* to citation (the UML hints that it *contains* a citation); and cite-as attribute, which you have not named. 
+
+. reference to ISOelement is redundant
