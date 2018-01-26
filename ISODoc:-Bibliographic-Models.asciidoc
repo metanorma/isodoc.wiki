@@ -72,13 +72,12 @@ citation =
   element citation { CitationType }
 
 CitationType = {
-    attribute target { text },
-    work, locality?, date?
+    attribute id { text },
+    attribute bibItemId {text},
+    locality*, date?
 }
 
 date = element date { string }
-
-work = element work { string }
 
 bibLocality =
   element bibLocality {
