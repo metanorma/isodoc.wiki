@@ -33,7 +33,7 @@ definition =
   }
 
 termnote =
-  element termnote { (text | xref | eref | link)* }
+  element termnote { para_no_fn }
 
 termexample =
   element termexample { BasicBlock }
