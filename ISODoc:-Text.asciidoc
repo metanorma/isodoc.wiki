@@ -80,11 +80,6 @@ stem =
     text
 }
 
-calloutlist =
-  element calloutlist {
-    annotation+
-}
-
 annotation =
   element annotation { paragraph }
 
