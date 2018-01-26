@@ -72,20 +72,13 @@ citation =
   element citation { CitationType }
 
 CitationType = {
-    destination, source, date
+    attribute target { text },
+    work, locality?, date?
 }
-# source is the text element that the citation belongs to; this is in context the text element
-# the citation occurs in (or next to), so it does not need to be included in a schema
 
 date = element date { string }
 
-destination =
-  element destination {
-    bibLocality*, bibItem
-}
-# well, no, that's conceptual model thinking. destination contains a pointer to a bibItem,
-# not the bibItem itself. The bibItem appers in the document model only in the references,
-# never in the citation.
+work = element work { string }
 
 bibLocality =
   element bibLocality {
@@ -94,32 +87,27 @@ bibLocality =
 }
 
 bibItem =
-  element bibItem {
+  element bibItem { BibliographicItem }
+
+BibliographicItem =
      attribute type? { "article" | "book" | "booklet" | "conference" | "manual" |
                       "proceedings" | "presentation" | "thesis" | "techreport" |
                       "standard" | "unpublished" },
-    bname, source, publishDate, code*, accessedDate, creator*, publisher, edition?,
-    comments, partOf*, creationDate?, language?, script?
+    bname, source?, publishDate, code*, accessedDate?, creator*, publisher*, edition?,
+    comment*, partOf*, creationDate?, language*, script*
     # type has been mentioned twice, and not identified as of enum type BibItemType
     # what is code for?
 }
 
 bname = element name { text }
-source = element source { xs:anyUri }
+source = element source { xsd:anyUri }
 publishDate = element publishDate { text }
 code = element code { text }
 accessedDate = element accessedDate { text }
 creationDate = element creationDate { text }
-comments = element comments { string }
-# consider making this paragraph[1..*]
-#
-partOf = element partOf {
-     attribute type? { "article" | "book" | "booklet" | "conference" | "manual" |
-                      "proceedings" | "presentation" | "thesis" | "techreport" |
-                      "standard" | "unpublished" },
-    bname, source, type, publishDate, code, accessedDate, creator*, publisher, edition,
-    comments, partOf*, creationDate?, language?, script?
-}
+comments = element comments { paragraph+ }
+
+partOf = element partOf { BibliographicItem }
 
 ----
 
