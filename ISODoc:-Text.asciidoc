@@ -154,8 +154,9 @@ Items for discussion (threaded: identify by number)
 . eref: Asciidoc conflates ExternalRef and CrossRef, but keeps Hyperlink separate. You are conflating, I think, ExternalRef and Hyperlink, which is misleading.
 .. Resolved.
 
-. eref@citation: We have not included the bibLocality in the converter yet, but that can be done, presumably in markup within the <<>> tag. (It would likely have to be modelled as a separate element within eref though.)
+. eref@citation: We have not included the bibLocality in the converter yet, but that can be done, presumably in markup within the `<<>>` tag. (It would likely have to be modelled as a separate element within eref though.)
 .. Let's see how we can achieve this then.
+.. Will be future ticket.
 
 . eref, xref: eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets. Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
 .. Fixed, I think?
@@ -174,6 +175,7 @@ Items for discussion (threaded: identify by number)
 . image@imageType: why supply this?
 .. In case MIME type detection fails?
 .. (Nick can you confirm?)
+.. I am now doing MIME detection, but sure.
 
 . image/content: images do not have textual content or bodies -- unless you want to model alt text that way. UML is misleading.
 .. Fixed
@@ -191,6 +193,7 @@ Items for discussion (threaded: identify by number)
 .. Fixed
 .. No, it's still there. In fact, given DefinitionElement, the terms should not be there at all.
 .. (Updated; fixed -- or should this be Paragraph or some Block, since ISO allows Figures and Formulas?)
+.. You're right, basicblock+.
 
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
 .. Fixed.
@@ -203,20 +206,26 @@ Items for discussion (threaded: identify by number)
 
 . paragraph/note: make it `review_note`, normal notes may still make it to paragraphs in implementations, and don't want to conflate reviewer notes and normal notes anyway.
 .. On second thought, a "reviewer note" or "normal note" should not be limited to apply on a ParagraphBlock only... I wonder if we should create a "Annotation" object that can refer to the beginning of a range and end of range to indicate where the annotation applies?
+.. Please ticket me to research that; Word does it by inserting bookmarks to delimit start and end of range, and that might be the expedient thing to do --- AnchoredElement instances with no textual content. (corresponds to `<a name="">`)
 
 . CalloutList is now missing.
 .. What's the difference between CalloutList and CalloutAnnotation?
+.. None, eliminating callout list
 
 . anchor needs to be replaced with id throughout
 .. Can you tell me which anchors are confusing with id?
+.. ... all of them? Is anchor actually different from id? I'm currently seeing ids on sections and anchors on blocks, but they are doing the same thing.
 
 . List does not need `+listitem`, it is now in UnorderedList.
 .. Fixed.
 
 . Figure/Source: should be replaced with Figure/Image
 .. I thought Figure can contain many things other than just an image? How about ASCII Art?
+.. You're right, they can. But they *also* need to contain images. Add image alongside source.
 
 . ol/type: add "arabic" for numbers. Also upper Roman and upper Alpha
 .. Fixed.
 
 . The link text of eref, xref, link is in fact the inherited content of the TextElement superclass, so I do not need to add a linkText attribute: that's just ```<link>link text</link>, <xref>link text</xref>```
+
+. ReferenceElement/type is external/inline. ISO had inline vs footnote; why is this different?
