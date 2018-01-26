@@ -151,3 +151,6 @@ Items for discussion (threaded: identify by number)
 > ... `eref.citeAs = "(ISO 613, section 31)"`
 > ... `eref.citation = <Citation id="citation_123" bibitem="bibitem_1234" biblocality=<BibLocality type="section" ref="31">`
 > ... `eref.citation.bibItem = <BibItem id="bibitem_1234" code=613 name="ISO 613">`
+
+. It might be simpler to have simply: `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234"> <locality type="section">31</locality>codeframe Text</citation>` 
+** remember you can have multiple localities, hence keeping locality as a separate element. But it would be far more elegant to keep just one locality and have: `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234" locality-type="section" locality="31">codeframe Text</citation>`, if not `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234"> <locality type="section">31</locality><text>codeframe Text</text></citation>`
