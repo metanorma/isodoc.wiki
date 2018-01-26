@@ -81,7 +81,10 @@ stem =
 }
 
 annotation =
-  element annotation { paragraph }
+  element annotation { 
+    attribute anchor { text },
+    paragraph 
+}
 
 ul =
   element ul { li+ }
