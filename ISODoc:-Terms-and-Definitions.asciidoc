@@ -29,7 +29,7 @@ termdomain =
 
 definition =
   element definition {
-    ( para_no_fn | figure | formula )+
+    ( para_no_fn )+
   }
 
 termnote =
