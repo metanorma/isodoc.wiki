@@ -60,7 +60,7 @@ quote_author =
 sourcecode =
   element sourcecode {
     attribute id? { text },
-    tname?, ( text | callout )+, calloutlist?
+    tname?, ( text | callout )+, annotation*
   }
 
 table =
