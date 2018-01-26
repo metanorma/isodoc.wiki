@@ -132,6 +132,7 @@ Items for discussion (threaded: identify by number)
 . bibItem/code: what is code for?
 .. Document Code, such as ISO numbers.
 .. DocumentIdentifier would be clearer
+... Fixed.
 
 . bibItem/comments: consider making this paragraph[1..*]
 .. Done
@@ -143,8 +144,7 @@ Items for discussion (threaded: identify by number)
 .. Done
 
 . CreatorRole/Name, CreatorRole/Value: Please give an illustration
-
-
+.. Provided.
 
 > .. In the example of: `This is a <eref citation="citation_123" cite-as="(ISO 613, section 31)" normative=true>codeframe Text</eref><citation id="citation_123" bibitem="bibitem_1234" biblocality-type="section" biblocality-ref="31"/><bibitem id="bibitem_1234" code=613 name="ISO 613"/>`:
 > ... `eref.text = "codeframe Text"`
@@ -154,3 +154,4 @@ Items for discussion (threaded: identify by number)
 
 . It might be simpler to have simply: `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234"> <locality type="section">31</locality>codeframe Text</citation>` 
 ** remember you can have multiple localities, hence keeping locality as a separate element. But it would be far more elegant to keep just one locality and have: `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234" locality-type="section" locality="31">codeframe Text</citation>`, if not `<citation cite-as="(ISO 613, section 31)" normative=true bibitem="bibitem_1234"> <locality type="section">31</locality><text>codeframe Text</text></citation>`
+.. Both are valid instantiations of the UML, but the first one seems cleaner.
