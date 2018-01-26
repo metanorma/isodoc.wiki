@@ -151,8 +151,19 @@ Items for discussion (threaded: identify by number)
 
 . formula/stemValue, formula/stemType: These can be replaced with formula/InlineFormula (which I will call `stem` in the grammar`)
  * I'm still calling FormulaBlock `formula`, it's InlineForumla that should be renamed `stem`.
+.. Addressed
+
 . sourcecode, formula, table, example, figure: these do not inherit paragraphs; you should instead add paragraphs to Admonition and Example, and make Paragraph a subclass of BasicBlock. 
+.. Addressed
+
 . sourcecode has a Value attribute of text, for the listing itself
+.. Addressed
+
 . I would make id an attribute of the superclass BasicBlock; id is an attribute of several of these.
+.. Addressed
+
 . Actually, both th and td can be either TextTableCell or ParagraphTableCell. 
+.. Addressed
+
 . Do Figure/Id and Figure/Anchor mean different things?
+.. Addressed
