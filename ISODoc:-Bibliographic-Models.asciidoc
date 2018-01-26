@@ -131,7 +131,7 @@ Items for discussion (threaded: identify by number)
 
 . destination/bibItem: well, no, that's conceptual model thinking. destination contains a pointer to a bibItem, not the bibItem itself. The bibItem appers in the document model only in the references, never in the citation.
 .. We don't have `destination`?
-.. Again, destination is a pointer to a bibItem, not the bibItem. Need examples here.
+.. Again, destination is a pointer to a bibItem, not the bibItem. Need examples here. Destination should look like "[1]" or "Nicholas 2003" or "ISO 613", not a full repetition of the contents of BibItem.
 
 . bibLocality/*: all of these need to be optional (in reality, choice of one or more, with page and whole mutually exclusive to the remainder)
 .. Yes you're right. And these are multiple because one can reference "sections X to Y" or "pages 3, 4, and 5".
