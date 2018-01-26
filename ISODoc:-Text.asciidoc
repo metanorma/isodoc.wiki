@@ -218,3 +218,5 @@ Items for discussion (threaded: identify by number)
 
 . ol/type: add "arabic" for numbers. Also upper Roman and upper Alpha
 .. Fixed.
+
+. The link text of eref, xref, link is in fact the inherited content of the TextElement superclass, so I do not need to add a linkText attribute: that's just ```<link>link text</link>, <xref>link text</xref>```
