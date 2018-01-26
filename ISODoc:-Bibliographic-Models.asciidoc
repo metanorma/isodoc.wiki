@@ -156,3 +156,7 @@ Items for discussion (threaded: identify by number)
 .. Done
 
 . CreatorRole/Name, CreatorRole/Value: Please give an illustration
+. I'd like to keep Citation/target for the link to the anchor of the bibliographic item: 
+````
+[12], p. 32 would end up as <eref target="ref12"><work>[12]</work><locality type="page">32</locality></eref>
+````
