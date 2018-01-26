@@ -64,4 +64,7 @@ Items for discussion (threaded: identify by number)
 .. Resolved in https://github.com/riboseinc/isodoc-models/issues/1
 
 . Definitions in ISO can include figures and formulae, but let's leave that out of this more general spec.
+.. Fixed, now generalized to a BasicBlock which could be a ParagraphBlock or FigureBlock or FormulaBlock
+
 . Term/Source is not an BiblioItem, but a Citation. BiblioItems must not occur outside of references sections.
+.. Good catch, fixed.
