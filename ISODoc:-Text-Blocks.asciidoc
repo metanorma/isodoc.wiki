@@ -23,6 +23,7 @@ paragraph_with_footnote =
 
 fn =
   element fn {
+    attribute anchor { text },
     attribute reference { text },
     paragraph+
 }
