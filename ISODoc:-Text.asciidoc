@@ -12,9 +12,9 @@ strong = element strong { text }
 sub = element sub { text }
 sup = element sup { text }
 
-br = element br
-hr = element hr
-pagebreak = element pagebreak
+br = element br { empty }
+hr = element hr { empty }
+pagebreak = element pagebreak { empty }
 
 eref =
   element eref {
@@ -241,4 +241,3 @@ Items for discussion (threaded: identify by number)
 
 . reference to ISOelement is redundant
 .. Addressed.
-
