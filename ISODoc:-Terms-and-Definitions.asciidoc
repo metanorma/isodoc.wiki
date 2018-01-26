@@ -5,10 +5,7 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/te
 terms =
   element terms {
     attribute id { xsd:ID }?,
-    section_title?,
-    # boilerplate
-    para*, ul?,
-    (term+ | terms? )
+    term+
   }
 
 term =
