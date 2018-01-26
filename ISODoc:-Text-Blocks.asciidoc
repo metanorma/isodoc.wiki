@@ -23,8 +23,7 @@ paragraph_with_footnote =
 
 fn =
   element fn {
-    attribute type? ( "footnote" | "inline" ),
-    # no, this does not belong here, it belongs to ExternalReferenceElement
+    attribute reference { text },
     paragraph+
 }
 
