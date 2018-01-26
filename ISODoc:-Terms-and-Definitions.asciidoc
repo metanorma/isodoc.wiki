@@ -4,60 +4,55 @@ image:https://raw.githubusercontent.com/riboseinc/isodoc-models/master/images/te
 ----
 terms =
   element terms {
-    attribute id { text },
-    term*
-}
-
-# Ignore
-terms_subsection =
-  element terms_subsection {
-    attribute identifier { text },
+    attribute id { xsd:ID }?,
     section_title?,
-    ( term* | terms_subsection+ )
-}
-
+    # boilerplate
+    para*, ul?,
+    (term+ | terms? )
+  }
 
 term =
   element term {
-    attribute id? { text },
-    preferred+, definition, note*, admitted*,
-    termexample*, termdomain?, termdeprecates, termsource
+    attribute id { xsd:ID }?,
+    preferred+, admitted*, deprecates*,
+    termdomain?, definition, termnote*, termexample*, termsource*
   }
 
 preferred =
-  element preferred { TextElement }
+  element preferred { TextElement+ }
 
 admitted =
-  element admitted { TextElement }
+  element admitted { TextElement+ }
 
-termdeprecates =
-  element deprecates { TextElement }
+deprecates =
+  element deprecates { TextElement+ }
 
-note = element note { paragraph+ }
+termdomain =
+  element domain { TextElement+ }
 
-termdomain = element domain { text }
+definition =
+  element definition {
+    ( para_no_fn | figure | formula )+
+  }
 
-termexample = element example { paragraph+ }
-# I'd argue example is in fact basic block; the ISO standard constraint to plain text is not universal
+termnote =
+  element termnote { (text | xref | eref | link)* }
 
-definition = element definition { paragraph+ }
+termexample =
+  element termexample { BasicBlock }
 
-termsource = 
-  element source {
-    origin, origin_status, noteIfModified?
+termsource =
+  element termsource { 
+    attribute status { ( "identical" | "modified" ) }
+    origin, modification?
 }
 
 origin =
-  element origin { bibliographic_item }
-# need to type in UML
-
-origin_status =
-  element status { ( "identical" | "modified" ) }
-
-noteIfModified =
-  element note { paragraph }
+  element origin { CitationType }
 
 
+modification =
+  element modification { para_no_fn }
 ----
 
 Items for discussion (threaded: identify by number)
