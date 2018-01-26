@@ -72,4 +72,4 @@ Items for discussion (threaded: identify by number)
 .. Resolved in https://github.com/riboseinc/isodoc-models/issues/1
 
 . Definitions in ISO can include figures and formulae, but let's leave that out of this more general spec.
-
+. Term/Source is not an Item, but a Citation
