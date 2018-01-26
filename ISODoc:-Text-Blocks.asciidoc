@@ -7,15 +7,17 @@ BasicBlock = ( figure | admonition | example | table | sourcecode | quote | para
 paragraph =
   element p { ParagraphType }
 
+Alignments = ( "left" | "right" | "center" | "justified" )
+
 ParagraphType =
     attribute id { text },
-    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
+    attribute alignment { Alignments }?,
    ( TextElement )*, review*
 
 paragraph_with_footnote =
   element p {
     attribute id { text },
-    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
+    attribute alignment { Alignments }?,
    ( TextElement | fn  )*, review*
 }
 
@@ -44,7 +46,7 @@ formula =
 quote =
   element quote { 
     attribute id { text },
-    attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
+    attribute alignment { Alignments }?,
     quote_source?,
     quote_author?,
     paragraph_with_footnote+ 
