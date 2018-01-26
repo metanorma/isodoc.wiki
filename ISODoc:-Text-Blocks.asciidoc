@@ -126,8 +126,8 @@ admonition =
 
 figure =
   element figure {
-    attribute identifier? { text },
-    # changed from anchor, need to be consistent
+    attribute id? { text },
+    attribute anchor { text },
      source?, tname?, (figure | textelement*, note*, dl? )
   }
 
@@ -154,3 +154,4 @@ Items for discussion (threaded: identify by number)
 . sourcecode has a Value attribute of text, for the listing itself
 . I would make id an attribute of the superclass BasicBlock; id is an attribute of several of these.
 . Actually, both th and td can be either TextTableCell or ParagraphTableCell. 
+. Do Figure/Id and Figure/Anchor mean different things?
