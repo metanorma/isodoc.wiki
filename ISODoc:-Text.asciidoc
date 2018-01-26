@@ -66,7 +66,8 @@ iso_ref =
 
 xref =
   element xref {
-     attribute targetAnchor { text }
+     attribute target { text },
+     attribute linkText = TextElement+
      text
 }
 
@@ -159,6 +160,7 @@ Items for discussion (threaded: identify by number)
 . eref, xref: eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets. Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
 .. Fixed, I think?
 .. (Nick can you confirm?)
+.. No, reference elements still are subclasses of textElementWithAnchor; they should be separate subclasses of textElement, they have targets, not anchors
 
 . eref/content: As far as I can tell, AnchoredElement.body replaces TextElement.content; that's consistent with the rule for instantiation I came up with
 .. Fixed
