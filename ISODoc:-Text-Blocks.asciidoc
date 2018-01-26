@@ -23,7 +23,7 @@ paragraph_with_footnote =
 
 fn =
   element fn {
-    attribute anchor { text },
+    attribute id { text },
     attribute reference { text },
     paragraph+
 }
@@ -128,7 +128,6 @@ admonition =
 figure =
   element figure {
     attribute id? { text },
-    attribute anchor { text },
      source?, tname?, (figure | textelement*, note*, dl? )
   }
 
