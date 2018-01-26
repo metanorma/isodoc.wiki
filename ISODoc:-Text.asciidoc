@@ -184,4 +184,4 @@ Items for discussion (threaded: identify by number)
 . anchor needs to be replaced with id throughout
 . List does not need `+listitem`, it is now in UnorderedList.
 . Figure/Source: should be replaced with Figure/Image
-. ol/type: add "arabic" for numbers
+. ol/type: add "arabic" for numbers. Also upper Roman and upper Alpha
