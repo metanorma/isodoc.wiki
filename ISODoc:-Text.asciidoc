@@ -121,7 +121,7 @@ Items for discussion (threaded: identify by number)
 .. Moved "notes" to BasicBlock so you can actually comment on a Block.
 
 . fn@type:  no, this does not belong here, it belongs to ExternalReferenceElement
-.. (TODO)
+.. (Updated) Moved `type` to ReferenceElement.
 
 . fn/paragraph: obligation is 1..* not 0..*
 .. Fixed.
@@ -138,14 +138,22 @@ Items for discussion (threaded: identify by number)
 . eref@target: why are both citation and target needed? is target just a url? If so, ExternalRef and Hyperlink should be encoded as separate elements. Bibliographic xrefs can have urls some times (in RFC XML), but that's an abuse: the url belongs inside the bibliographic reference, not the citation
 .. `target` was meant to be the TextElement that is linked to the Citation. No change here.
 .. I still do not understand why we are giving the linked TextElement. So in "This is a codeframe (ISO 613 section 31) `<eref citation="ISO 613, section 31" normative=true>Text</eref>`, what is the linkedElement? The paragraph containing the `eref`? The text "This is a codeframe"? Give me an example of this. If this is the text element that the citation occurs next to, it is not needed at all in text markup, just like it wasn't for footnotes.
+.. In the example of: `This is a <eref citation="citation_123" cite-as="(ISO 613, section 31)" normative=true>codeframe Text</eref><citation id="citation_123" bibitem="bibitem_1234" biblocality-type="section" biblocality-ref="31"/><bibitem id="bibitem_1234" code=613 name="ISO 613"/>`:
+... `eref.text = "codeframe Text"`
+... `eref.citeAs = "(ISO 613, section 31)"`
+... `eref.citation = <Citation id="citation_123" bibitem="bibitem_1234" biblocality=<BibLocality type="section" ref="31">`
+... `eref.citation.bibItem = <BibItem id="bibitem_1234" code=613 name="ISO 613">`
+
 
 . eref: Asciidoc conflates ExternalRef and CrossRef, but keeps Hyperlink separate. You are conflating, I think, ExternalRef and Hyperlink, which is misleading.
 .. Resolved.
 
 . eref@citation: We have not included the bibLocality in the converter yet, but that can be done, presumably in markup within the <<>> tag. (It would likely have to be modelled as a separate element within eref though.)
+.. Let's see how we can achieve this then.
 
 . eref, xref: eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets. Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
 .. Fixed, I think?
+.. (Nick can you confirm?)
 
 . eref/content: As far as I can tell, AnchoredElement.body replaces TextElement.content; that's consistent with the rule for instantiation I came up with
 .. Fixed
@@ -158,6 +166,7 @@ Items for discussion (threaded: identify by number)
 
 . image@imageType: why supply this?
 .. In case MIME type detection fails?
+.. (Nick can you confirm?)
 
 . image/content: images do not have textual content or bodies -- unless you want to model alt text that way. UML is misleading.
 .. Fixed
@@ -174,14 +183,31 @@ Items for discussion (threaded: identify by number)
 . dt: Do not use the type Term for dt, which is the quite elaborate Terms & Definitions structure; this is TextElement
 .. Fixed
 .. No, it's still there. In fact, given DefinitionElement, the terms should not be there at all.
-
+.. (Updated; fixed -- or should this be Paragraph or some Block, since ISO allows Figures and Formulas?)
 
 . InlineFormulas should go with TextElement, not AnchoredElement: they *don't* have anchors, because they are inline, and they can occur where any other TextElement can.
+.. Fixed.
+
 . You're missing br
+.. Fixed.
+
 . TextAlignment: add "justified"
+.. Fixed, added left/right justified
+
 . paragraph/note: make it `review_note`, normal notes may still make it to paragraphs in implementations, and don't want to conflate reviewer notes and normal notes anyway.
+.. On second thought, a "reviewer note" or "normal note" should not be limited to apply on a ParagraphBlock only... I wonder if we should create a "Annotation" object that can refer to the beginning of a range and end of range to indicate where the annotation applies?
+
 . CalloutList is now missing.
+.. What's the difference between CalloutList and CalloutAnnotation?
+
 . anchor needs to be replaced with id throughout
+.. Can you tell me which anchors are confusing with id?
+
 . List does not need `+listitem`, it is now in UnorderedList.
+.. Fixed.
+
 . Figure/Source: should be replaced with Figure/Image
+.. I thought Figure can contain many things other than just an image? How about ASCII Art?
+
 . ol/type: add "arabic" for numbers. Also upper Roman and upper Alpha
+.. Fixed.
