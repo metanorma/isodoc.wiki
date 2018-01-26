@@ -119,7 +119,7 @@ Items for discussion (threaded: identify by number)
 
 . destination/bibItem: well, no, that's conceptual model thinking. destination contains a pointer to a bibItem, not the bibItem itself. The bibItem appers in the document model only in the references, never in the citation.
 .. We don't have `destination`?
-.. Again, destination is a pointer to a bibItem, not the bibItem. Need examples here. Destination should look like "[1]" or "Nicholas 2003" or "ISO 613", not a full repetition of the contents of BibItem. I'm replacing BibItem with Work.
+.. Again, destination is a pointer to a bibItem, not the bibItem. Need examples here. Destination should look like "[1]" or "Nicholas 2003" or "ISO 613", not a full repetition of the contents of BibItem. I'm replacing BibItem with Cite-As, per your example.
 
 . bibLocality/*: all of these need to be optional (in reality, choice of one or more, with page and whole mutually exclusive to the remainder)
 .. Yes you're right. And these are multiple because one can reference "sections X to Y" or "pages 3, 4, and 5".
@@ -144,7 +144,11 @@ Items for discussion (threaded: identify by number)
 .. Done
 
 . CreatorRole/Name, CreatorRole/Value: Please give an illustration
-. I'd like to keep Citation/target for the link to the anchor of the bibliographic item: 
-````
-[12], p. 32 would end up as <eref target="ref12"><work>[12]</work><locality type="page">32</locality></eref>
-````
+
+
+
+> .. In the example of: `This is a <eref citation="citation_123" cite-as="(ISO 613, section 31)" normative=true>codeframe Text</eref><citation id="citation_123" bibitem="bibitem_1234" biblocality-type="section" biblocality-ref="31"/><bibitem id="bibitem_1234" code=613 name="ISO 613"/>`:
+> ... `eref.text = "codeframe Text"`
+> ... `eref.citeAs = "(ISO 613, section 31)"`
+> ... `eref.citation = <Citation id="citation_123" bibitem="bibitem_1234" biblocality=<BibLocality type="section" ref="31">`
+> ... `eref.citation.bibItem = <BibItem id="bibitem_1234" code=613 name="ISO 613">`
