@@ -229,3 +229,13 @@ Items for discussion (threaded: identify by number)
 . The link text of eref, xref, link is in fact the inherited content of the TextElement superclass, so I do not need to add a linkText attribute: that's just ```<link>link text</link>, <xref>link text</xref>```
 
 . ReferenceElement/type is external/inline. ISO had inline vs footnote; why is this different?
+
+. Change the ref types to reflect your example:
+
+> .. In the example of: `This is a <eref citation="citation_123" cite-as="(ISO 613, section 31)" normative=true>codeframe Text</eref><citation id="citation_123" bibitem="bibitem_1234" biblocality-type="section" biblocality-ref="31"/><bibitem id="bibitem_1234" code=613 name="ISO 613"/>`:
+> ... `eref.text = "codeframe Text"`
+> ... `eref.citeAs = "(ISO 613, section 31)"`
+> ... `eref.citation = <Citation id="citation_123" bibitem="bibitem_1234" biblocality=<BibLocality type="section" ref="31">`
+> ... `eref.citation.bibItem = <BibItem id="bibitem_1234" code=613 name="ISO 613">`
+
+eref contains: citation (string) which *points* to citation (the UML hints that it *contains* a citation); and cite-as attribute, which you have not named.
