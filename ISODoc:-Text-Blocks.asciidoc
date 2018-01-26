@@ -8,11 +8,13 @@ paragraph =
   element p { ParagraphType }
 
 ParagraphType =
+    attribute id { text },
     attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
    ( TextElement )*, review*
 
 paragraph_with_footnote =
   element p {
+    attribute id { text },
     attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
    ( TextElement | fn  )*, review*
 }
@@ -26,6 +28,7 @@ fn =
 
 review =
   element review {
+  attribute id { text },
   attribute reviewer? { text },
   attribute date { text },
   paragraph+
@@ -34,13 +37,13 @@ review =
 
 formula =
   element formula {
-    attribute id? { text },
+    attribute id { text },
     stem, dl?
 }
 
 quote =
   element quote { 
-    attribute id? { text },
+    attribute id { text },
     attribute alignment? ( { "left" | "right" | "center" | "justified" } ),
     quote_source?,
     quote_author?,
@@ -55,13 +58,13 @@ quote_author =
 
 sourcecode =
   element sourcecode {
-    attribute id? { text },
+    attribute id { text },
     tname?, ( text | callout )+, annotation*
   }
 
 table =
   element table {
-    attribute id? { text },
+    attribute id { text },
     name?, thead?, tfoot?, tbody, table_note*, dl?
     # note should not be paragraph with footnote, given that tables can be footnoted already
     # tbody obligation is 1..* not 0..*
@@ -100,19 +103,21 @@ th =
 
 example =
   element example {
-    ( BasicBlock | review )+
+    attribute id { text },
+    ( formula | ul | ol | dl | quote | sourcecode | paragraph_with_footnote | review )+
 }
 
 admonition =
   element admonition {
     attribute type ( { "warning" | "note" | "tip" | "important" | "caution" } ),
+    attribute id { text },
     paragraph_with_footnote*
   }
 
 figure =
   element figure {
-    attribute id? { text },
-     source?, tname?, (figure | textelement*, note*, dl? )
+    attribute id { text },
+     source?, tname?, (figure | TextElement*, note*, dl? )
   }
 
 ----
