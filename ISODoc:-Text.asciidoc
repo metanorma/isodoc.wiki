@@ -56,7 +56,7 @@ fn =
 
 callout = 
   element callout {
-    attribute target { xsd:ID },
+    attribute target { xsd:IDREF },
     text
   }
 
