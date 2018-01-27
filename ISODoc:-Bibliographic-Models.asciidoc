@@ -88,9 +88,10 @@ bibItem =
   element bibItem { BibliographicItem }
 
 BibliographicItem =
-     attribute type? { "article" | "book" | "booklet" | "conference" | "manual" |
+     attribute id { xsd:ID },
+     attribute type { "article" | "book" | "booklet" | "conference" | "manual" |
                       "proceedings" | "presentation" | "thesis" | "techreport" |
-                      "standard" | "unpublished" },
+                      "standard" | "unpublished" }?,
     bname, source?, publishDate, code*, accessedDate?, creator*, publisher*, edition?,
     comment*, partOf*, creationDate?, language*, script*
     # type has been mentioned twice, and not identified as of enum type BibItemType
