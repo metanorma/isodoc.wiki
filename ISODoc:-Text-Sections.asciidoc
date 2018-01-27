@@ -13,7 +13,7 @@ section_title =
 
 content =
   element content {
-    attribute id { xsd:ID },
+    attribute id { xsd:ID }?,
     section_title?,
     ( 
       BasicBlock* |
@@ -23,7 +23,7 @@ content =
 
 content_subsection =
   element subsection {
-    attribute id? { text },
+    attribute id { xsd:ID }?,
     section_title?,
     ( 
       BasicBlock* |
@@ -33,7 +33,7 @@ content_subsection =
 
 clause =
   element clause {
-    attribute id { text },
+    attribute id { xsd:ID }?,
     section_title?,
     ( 
       BasicBlock* |
@@ -43,7 +43,7 @@ clause =
 
 clause_subsection =
   element subsection {
-    attribute id { text },
+    attribute id { xsd:ID },
     section_title?,
     ( 
       BasicBlock* |
@@ -54,7 +54,7 @@ clause_subsection =
 
 annex =
   element annex {
-    attribute id? { text },
+    attribute id { xsd:ID }?,
     section_title?,
     attribute type ( "normative" | "informative" ),
     ( BasicBlock | clause_subsection+ )
@@ -62,7 +62,7 @@ annex =
 
 references =
   element references {
-    attribute id? { text },
+    attribute id { xsd:ID }?,
     section_title?,
     bibItem*
   }
