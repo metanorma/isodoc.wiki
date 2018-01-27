@@ -43,7 +43,7 @@ xref =
 
 image =
   element image {
-    attribute anchor { text },
+    attribute id { xsd:ID },
     attribute source? { xs:anyUri },
     # surprised you're not making the type of this a URI; relative file paths are still arguably URIs
     attribute imageType { ("SVG" | "JPEG" | "GIF" | "PNG" | "PDF" ) }
@@ -57,13 +57,13 @@ stem =
 
 annotation =
   element annotation { 
-    attribute anchor { text },
+    attribute id { xsd:ID },
     paragraph 
 }
 
 ul =
   element ul { 
-    attribute anchor { text },
+    attribute id { xsd:ID },
     li+ 
 }
 
@@ -72,14 +72,14 @@ li =
 
 ol =
   element ol {
-    attribute anchor { text },
+    attribute id { xsd:ID },
      attribute type { "roman" | "alphabet" | "arabic" | "roman_upper", "alphabet_upper" },
      li+
 }
 
 dl =
   element dl {
-    attribute anchor { text },
+    attribute id { xsd:ID },
     (dt, dd)+
 }
 
