@@ -39,7 +39,7 @@ hyperlink =
 
 xref =
   element xref {
-     attribute target { xsd:ID },
+     attribute target { xsd:IDREF },
      attribute type { ReferenceFormat },
      text
 }
