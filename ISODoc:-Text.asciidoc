@@ -16,54 +16,28 @@ br = element br { empty }
 hr = element hr { empty }
 pagebreak = element pagebreak { empty }
 
+ReferenceFormat = ( "external" | "inline" | "footnote" | "callout" )
+
 eref =
   element eref {
     attribute normative { xs:boolean }?,
     attribute citation { text },
     attribute citeas { text },
-    attribute format { "external" | "inline" }?,
+    attribute type { ReferenceFormat },
     text
 }
 
 hyperlink =
   element link {
-    attribute target {xs:anyUri},
-    attribute format { "external" | "inline" }?,
-    text
-}
-
-# We have not included the bibLocality in the converter yet, but that can be done, presumably in markup
-# within the <<>> tag.
-#
-# eref, xref are *not* anchored elements; they do not have their own ids, they link to ids as targets.
-# Moreover, they do not have bodies including arbitrary text elements (including other anchored elements).
-#
-# As far as I can tell, AnchoredElement.body replaces TextElement.content; that's consistent with the
-# rule for instantiation I came up with
-
-target = element target { text }
-
-iso_ref =
-  element iso_ref {
-    attribute normative { text },
-    # surely unnecessary if we have separate normative and informative reference sections;
-    # at minimum, this attribute should be optional  
-    # attribute citation { text },
-    attribute target { text },
-    # why are both needed? is target just a url? 
-    # if so, eref and xref should be encoded as separate elements
-    # bibliographic xrefs can have urls some times (in RFC XML), but that's an abuse: 
-    # the url belongs inside the bibliographic reference, not the citation
-    attribute isocode { text },
-    attribute isopublisher {text }
-    # isocode + isopublisher replace citation; the UML is misleading
+    attribute target { xs:anyUri },
+    attribute format { ReferenceFormat },
     text
 }
 
 xref =
   element xref {
-     attribute target { text },
-     attribute format { "external" | "inline" }?,
+     attribute target { xsd:ID },
+     attribute format { ReferenceFormat },
      text
 }
 
@@ -77,7 +51,7 @@ image =
 
 stem =
   element stem {
-    attribute type { "MathML" },
+    attribute type { "MathML" | "AsciiML" },
     text
 }
 
