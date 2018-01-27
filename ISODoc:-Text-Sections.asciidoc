@@ -13,7 +13,7 @@ section_title =
 
 content =
   element content {
-    attribute id? { text },
+    attribute id { xsd:ID },
     section_title?,
     ( 
       BasicBlock* |
