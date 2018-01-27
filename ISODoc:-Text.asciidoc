@@ -13,7 +13,7 @@ strong = element strong { text }
 sub = element sub { text }
 sup = element sup { text }
 strike = element strike { text }
-smallcap = element sup { smallcap }
+smallcap = element smallcap { smallcap }
 
 br = element br { empty }
 hr = element hr { empty }
