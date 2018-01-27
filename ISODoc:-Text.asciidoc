@@ -200,6 +200,7 @@ Items for discussion (threaded: identify by number)
 . paragraph/note: make it `review_note`, normal notes may still make it to paragraphs in implementations, and don't want to conflate reviewer notes and normal notes anyway.
 .. On second thought, a "reviewer note" or "normal note" should not be limited to apply on a ParagraphBlock only... I wonder if we should create a "Annotation" object that can refer to the beginning of a range and end of range to indicate where the annotation applies?
 .. Please ticket me to research that; Word does it by inserting bookmarks to delimit start and end of range, and that might be the expedient thing to do --- AnchoredElement instances with no textual content. (corresponds to `<a name="">`)
+.. Done, updated ReviewComment to have appliedFrom and appliedTo, both AnchoredElements.
 
 . CalloutList is now missing.
 .. What's the difference between CalloutList and CalloutAnnotation?
@@ -208,6 +209,7 @@ Items for discussion (threaded: identify by number)
 . anchor needs to be replaced with id throughout
 .. Can you tell me which anchors are confusing with id?
 .. ... all of them? Is anchor actually different from id? I'm currently seeing ids on sections and anchors on blocks, but they are doing the same thing.
+.. No more "anchor" now.
 
 . List does not need `+listitem`, it is now in UnorderedList.
 .. Fixed.
@@ -215,6 +217,7 @@ Items for discussion (threaded: identify by number)
 . Figure/Source: should be replaced with Figure/Image
 .. I thought Figure can contain many things other than just an image? How about ASCII Art?
 .. You're right, they can. But they *also* need to contain images. Add image alongside source.
+.. Fixed.
 
 . ol/type: add "arabic" for numbers. Also upper Roman and upper Alpha
 .. Fixed.
