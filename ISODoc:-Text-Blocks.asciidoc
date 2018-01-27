@@ -21,13 +21,6 @@ paragraph_with_footnote =
    ( TextElement | fn  )*, review*
 }
 
-fn =
-  element fn {
-    attribute id { xsd:ID },
-    attribute reference { text },
-    paragraph+
-}
-
 review =
   element review {
   attribute id { xsd:ID },
