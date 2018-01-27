@@ -46,6 +46,12 @@ xref =
      text
 }
 
+fn =
+  element fn {
+    attribute reference { text },
+    paragraph+
+}
+
 image =
   element image {
     attribute id { xsd:ID },
