@@ -10,27 +10,27 @@ paragraph =
 Alignments = ( "left" | "right" | "center" | "justified" )
 
 ParagraphType =
-    attribute id { text },
+    attribute id { xsd:ID },
     attribute alignment { Alignments }?,
    ( TextElement )*, review*
 
 paragraph_with_footnote =
   element p {
-    attribute id { text },
+    attribute id { xsd:ID },
     attribute alignment { Alignments }?,
    ( TextElement | fn  )*, review*
 }
 
 fn =
   element fn {
-    attribute id { text },
+    attribute id { xsd:ID },
     attribute reference { text },
     paragraph+
 }
 
 review =
   element review {
-  attribute id { text },
+  attribute id { xsd:ID },
   attribute reviewer? { text },
   attribute date { text },
   paragraph+
@@ -39,13 +39,13 @@ review =
 
 formula =
   element formula {
-    attribute id { text },
+    attribute id { xsd:ID },
     stem, dl?
 }
 
 quote =
   element quote { 
-    attribute id { text },
+    attribute id { xsd:ID },
     attribute alignment { Alignments }?,
     quote_source?,
     quote_author?,
@@ -60,13 +60,13 @@ quote_author =
 
 sourcecode =
   element sourcecode {
-    attribute id { text },
+    attribute id { xsd:ID },
     tname?, ( text | callout )+, annotation*
   }
 
 table =
   element table {
-    attribute id { text },
+    attribute id { xsd:ID },
     name?, thead?, tfoot?, tbody, table_note*, dl?
     # note should not be paragraph with footnote, given that tables can be footnoted already
     # tbody obligation is 1..* not 0..*
@@ -105,20 +105,20 @@ th =
 
 example =
   element example {
-    attribute id { text },
+    attribute id { xsd:ID },
     ( formula | ul | ol | dl | quote | sourcecode | paragraph_with_footnote | review )+
 }
 
 admonition =
   element admonition {
     attribute type ( { "warning" | "note" | "tip" | "important" | "caution" } ),
-    attribute id { text },
+    attribute id { xsd:ID },
     paragraph_with_footnote*
   }
 
 figure =
   element figure {
-    attribute id { text },
+    attribute id { xsd:ID },
      source?, tname?, (figure | TextElement*, note*, dl? )
   }
 
