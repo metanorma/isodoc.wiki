@@ -72,7 +72,7 @@ citation =
   element citation { CitationType }
 
 CitationType = {
-    attribute bibItemId { xsd:ID },
+    attribute bibItemId { xsd:IDREF },
     locality*, date?
 }
 
