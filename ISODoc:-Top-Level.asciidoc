@@ -50,8 +50,8 @@ version =
     edition?, revision_date?, version*
 }
 
-edition = element edition { text }
-revision_date = element revision_date { text }
+edition = element edition { xsd:int }
+revision_date = element revision_date { xsd:date }
 version = element version { text }
 
 copyright =
@@ -59,8 +59,8 @@ copyright =
     from, to?, owner
 }
 
-from = element from { text }
-to = element to { text }
+from = element from { xsd:gYear }
+to = element to { xsd:gYear }
 
 owner =
   element owner { CreatorInfo }
